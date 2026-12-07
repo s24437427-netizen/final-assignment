@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 의식 기말 답안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 친절한 수업 자료 — 핵심을 먼저, 어려운 말은 풀어서
+   IDEA: 색깔 탭이 붙은 학습 노트, 장마다 자기 색과 그림
+   PICTURE: 첫 화면의 로봇 그림과 요약 영상, 장마다 작은 그림과 도식
+   COLOUR and TYPE: 다섯 장 다섯 색(산호·파랑·보라·청록·주황), 흰 바탕 / Noto Sans KR 굵은 제목 + 본문
+   LAYOUT: 한 읽기 칼럼, 요약 카드 격자, 장마다 색 머리띠와 핵심 상자 */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11131c);--card:light-dark(#ffffff,#1a1d29);--ink:light-dark(#1d1f27,#eceef5);--soft:light-dark(#5b6070,#a7acbd);--rule:light-dark(#e6e4de,#2a2e3d);
+--c1:light-dark(#e2543f,#ff8a76);--t1:light-dark(#fdece8,#3a2220);--c2:light-dark(#2563eb,#7ea6ff);--t2:light-dark(#e8effe,#1b2645);--c3:light-dark(#7c3aed,#b694ff);--t3:light-dark(#f1eafe,#2a2045);--c4:light-dark(#0d9488,#4fd1c1);--t4:light-dark(#e3f6f3,#15322f);--c5:light-dark(#d97706,#fbb24a);--t5:light-dark(#fdf3e2,#38290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.85 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-weight:900;line-height:1.25;text-wrap:balance;margin:0}
+p{margin:0 0 18px}mark{background:linear-gradient(transparent 55%,var(--hl,#ffe58a) 55%);color:inherit;padding:0 2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,16px)}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(160deg,var(--t2),var(--t3) 55%,var(--t1));padding:clamp(36px,6vw,72px) 0 clamp(32px,5vw,56px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center}
+.tag{display:inline-block;background:var(--card);color:var(--c3);font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,5.4vw,52px)}
+.hero h1 em{font-style:normal;color:var(--c3)}
+.hero .sub{font-family:"Gowun Dodum",sans-serif;font-size:20px;color:var(--soft);margin:12px 0 22px}
+.answer{background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 6px 24px rgba(40,30,90,.08);font-size:18px}
+.answer b{color:var(--c1)}
+.robot{width:100%;max-width:330px;justify-self:center}
+.vid{margin-top:32px}
+.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#101422;box-shadow:0 10px 30px rgba(20,20,60,.18)}
+.vid p{font-size:14px;color:var(--soft);margin:10px 0 0;text-align:center}
+@media(max-width:640px){.hero .grid{grid-template-columns:1fr}.robot{max-width:220px;order:-1}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="tag">「인공지능과 공감능력」 기말 답안</span>
+        <h1>인공지능은<br><em>의식</em>을 갖고 있을까?</h1>
+        <p class="sub">“공감하는 말”과 “진짜 느낌”은 다르다</p>
+        <div class="answer">나의 답: <b>아니다.</b> 지금의 AI와 로봇은 사람처럼 <b>느끼지</b> 않는다. 말과 행동은 학습과 계산으로 설명할 수 있기 때문이다.</div>
+      </div>
+      <svg class="robot" viewBox="0 0 320 300" role="img" aria-label="'기뻐요!'라고 말하는 로봇과 물음표가 든 하트">
+        <ellipse cx="150" cy="282" rx="96" ry="10" fill="#000" opacity=".08"/>
+        <line x1="150" y1="58" x2="150" y2="84" stroke="#6b7280" stroke-width="5"/><circle cx="150" cy="52" r="10" fill="#e2543f"/>
+        <rect x="80" y="84" width="140" height="112" rx="30" fill="#e8effe" stroke="#2563eb" stroke-width="5"/>
+        <rect x="100" y="110" width="100" height="56" rx="18" fill="#1e293b"/>
+        <circle cx="128" cy="138" r="9" fill="#7ee0d3"/><circle cx="172" cy="138" r="9" fill="#7ee0d3"/>
+        <path d="M134 154q16 10 32 0" stroke="#7ee0d3" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="100" y="204" width="100" height="70" rx="20" fill="#f1eafe" stroke="#7c3aed" stroke-width="5"/>
+        <circle cx="150" cy="238" r="12" fill="#7c3aed"/>
+        <path d="M210 30h96a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12h-62l-18 18v-18h-16a12 12 0 0 1-12-12V42a12 12 0 0 1 12-12z" fill="#fff" stroke="#d97706" stroke-width="4"/>
+        <text x="258" y="70" text-anchor="middle" font-size="22" font-weight="700" fill="#d97706" font-family="Noto Sans KR,sans-serif">기뻐요!</text>
+        <path d="M46 150c-18-14-34-28-34-46 0-12 9-21 20-21 7 0 12 4 14 9 2-5 7-9 14-9 11 0 20 9 20 21 0 18-16 32-34 46z" fill="#fdece8" stroke="#e2543f" stroke-width="4"/>
+        <text x="46" y="122" text-anchor="middle" font-size="30" font-weight="900" fill="#e2543f" font-family="Noto Sans KR,sans-serif">?</text>
+      </svg>
+    </div>
+    <figure class="vid" style="margin-inline:0">
+      <video src="https://bde4ece2-1a76-4445-9461-65b1611779ea.vip.gensparksite.com/summary.mp4" poster="https://bde4ece2-1a76-4445-9461-65b1611779ea.vip.gensparksite.com/poster.png" controls playsinline preload="metadata"></video>
+      <p>▶ 33초 요약 영상 · 자비스 예시부터 최종 판단까지</p>
+    </figure>
+  </div>
+</header>
+
+<style>
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav.toc .scroll{display:flex;gap:8px;max-width:860px;margin:0 auto;padding:10px max(5vw,16px)}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:8px 14px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--rule)}
+nav.toc a i{width:10px;height:10px;border-radius:50%;display:inline-block}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--c3);outline:none}
+@media(max-width:900px){nav.toc{position:static}}
+.scroll{overflow-x:auto}
+</style>
+<nav class="toc" aria-label="장 이동"><div class="scroll">
+  <a href="#s1"><i style="background:var(--c1)"></i>1 처음 생각</a><a href="#s2"><i style="background:var(--c2)"></i>2 AI 원리와 의식</a><a href="#s3"><i style="background:var(--c3)"></i>3 AI와 토론</a><a href="#s4"><i style="background:var(--c4)"></i>4 확인 방법</a><a href="#s5"><i style="background:var(--c5)"></i>5 최종 판단</a><a href="#words">용어 풀이</a><a href="#more">첨부·참고문헌</a>
+</div></nav>
+
+<style>
+.summary{padding-top:clamp(32px,5vw,56px);padding-bottom:8px}
+.summary h2{font-size:28px;margin-bottom:6px}
+.summary .hint{color:var(--soft);font-size:16px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.cards a{display:block;text-decoration:none;color:var(--ink);background:var(--tt);border-radius:16px;padding:16px;border:2px solid transparent;transition:transform .15s}
+.cards a:hover,.cards a:focus-visible{transform:translateY(-3px);border-color:var(--cc);outline:none}
+.cards b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--cc);color:#fff;font-size:16px;margin-bottom:10px}
+.cards strong{display:block;font-size:17px;color:var(--cc);margin-bottom:4px}
+.cards span{font-size:15px;line-height:1.6;display:block}
+</style>
+<section class="summary wrap" aria-labelledby="sum-h">
+  <h2 id="sum-h">한눈에 보기</h2>
+  <p class="hint">카드를 누르면 그 부분으로 이동해요.</p>
+  <div class="cards">
+    <a href="#s1" style="--cc:var(--c1);--tt:var(--t1)"><b>1</b><strong>처음 생각</strong><span>AI의 “기뻐요”는 배운 말을 만든 것</span></a>
+    <a href="#s2" style="--cc:var(--c2);--tt:var(--t2)"><b>2</b><strong>AI 원리와 의식</strong><span>계산은 잘하지만 느낌의 근거는 없음</span></a>
+    <a href="#s3" style="--cc:var(--c3);--tt:var(--t3)"><b>3</b><strong>AI와 토론</strong><span>“미래엔 가능”은 지금의 증거가 아님</span></a>
+    <a href="#s4" style="--cc:var(--c4);--tt:var(--t4)"><b>4</b><strong>확인 방법</strong><span>말 대신 원인과 결과를 반복 실험</span></a>
+    <a href="#s5" style="--cc:var(--c5);--tt:var(--t5)"><b>5</b><strong>최종 판단</strong><span>지금의 AI·로봇은 느끼지 않음</span></a>
+  </div>
+</section>
+
+<style>
+.ch{margin-top:clamp(40px,6vw,64px);background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--rule)}
+.ch-head{background:var(--tt);padding:22px clamp(18px,4vw,32px);display:flex;gap:16px;align-items:center;border-bottom:4px solid var(--cc)}
+.ch-head svg{width:56px;height:56px;flex:none}
+.ch-head small{display:block;color:var(--cc);font-weight:700;font-size:15px}
+.ch-head h2{font-size:clamp(23px,3.2vw,30px)}
+.ch-body{padding:clamp(20px,4vw,32px)}
+.key{background:var(--tt);border-left:6px solid var(--cc);border-radius:12px;padding:14px 18px;margin:0 0 22px;font-weight:700;font-size:18px}
+.key::before{content:"💡 핵심 한 줄";display:block;font-size:13px;color:var(--cc);margin-bottom:2px}
+.ch h3{font-size:20px;margin:28px 0 10px;color:var(--cc)}
+.fig{margin:24px 0}
+.fig img{display:block;width:100%;height:auto;background:#fff;border-radius:12px;border:1px solid var(--rule)}
+.fig figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+.cite{font-size:14px;color:var(--soft)}
+</style>
+<main class="wrap">
+
+<section id="s1" class="ch" style="--cc:var(--c1);--tt:var(--t1);--hl:light-dark(#ffd2c8,#6b3127)">
+  <div class="ch-head">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="var(--c1)"/><path d="M15 17h26a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H26l-7 6v-6h-4a4 4 0 0 1-4-4V21a4 4 0 0 1 4-4z" fill="#fff"/><circle cx="21" cy="27" r="2.5" fill="var(--c1)"/><circle cx="28" cy="27" r="2.5" fill="var(--c1)"/><circle cx="35" cy="27" r="2.5" fill="var(--c1)"/></svg>
+    <div><small>1장</small><h2>처음의 입장</h2></div>
+  </div>
+  <div class="ch-body">
+    <p class="key">AI가 “기쁘다”고 말해도, 그건 진짜 느낌이 아니라 배운 표현을 만들어 낸 것이다.</p>
+    <p>처음부터 나는 인공지능이 사람처럼 의식을 가진다고 보지 않았다. AI는 방대한 자료에서 말과 상황의 관계를 학습하고, 입력에 맞는 답을 계산해 내놓는다.</p>
+    <p>그래서 AI가 "마음이 아프다"거나 "기쁘다"고 말해도, 그 말은 <mark>실제 느낌이 아니라 학습한 표현을 상황에 맞게 생성한 결과</mark>라고 생각했다.</p>
+    <p>중간 발표에서 매쓰AI가 감정이 담긴 그림과 노래를 만들 수 있음을 소개했지만, <mark>작품이 사람에게 감동을 준다는 사실은 AI가 감동을 느낀다는 증거와 다르다</mark>고 보았다. 이번 과제에서는 이 판단을 알고리즘과 의식 이론의 근거에 비추어 살펴보고, AI가 제기하는 반론도 검토하고자 했다.</p>
+    <style>
+    .jarvis{background:var(--t1);border-radius:16px;padding:20px;margin:26px 0 4px}
+    .jarvis h3{margin:0 0 6px;color:var(--c1);font-size:20px}
+    .jarvis .lede{font-size:16px;color:var(--soft);margin-bottom:14px}
+    .chat{display:grid;gap:10px;margin:0 0 16px}
+    .bub{max-width:85%;padding:10px 14px;border-radius:16px;font-size:16px;line-height:1.6}
+    .bub small{display:block;font-size:12px;font-weight:700;margin-bottom:2px}
+    .me{justify-self:end;background:var(--c1);color:#fff;border-bottom-right-radius:4px}
+    .me small{color:rgba(255,255,255,.85)}
+    .bot{justify-self:start;background:var(--card);border:1px solid var(--rule);border-bottom-left-radius:4px}
+    .bot small{color:var(--c2)}
+    .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0 0 14px}
+    .split div{background:var(--card);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.65}
+    .split b{display:block;margin-bottom:4px;font-size:15px}
+    .split .see b{color:var(--c2)}.split .real b{color:var(--c1)}
+    .jarvis .sample{font-size:13px;color:var(--soft);margin:0 0 12px}
+    @media(max-width:600px){.split{grid-template-columns:1fr}}
+    </style>
+    <div class="jarvis">
+      <h3>🤖 요즘의 ‘자비스’, 비서 AI로 생각해 보기</h3>
+      <p class="lede">영화 아이언맨의 자비스처럼, 요즘 음성 비서 AI는 사람과 자연스럽게 대화하며 일정 같은 일을 대신 처리해 준다. 이런 AI가 공감하는 듯 말할 때 실제로 무슨 일이 일어나는지 살펴보았다.</p>
+      <div class="chat" role="group" aria-label="비서 AI와의 대화 예시">
+        <div class="bub me"><small>나</small>오늘 발표 준비하느라 너무 지쳤어.</div>
+        <div class="bub bot"><small>비서 AI</small>많이 힘드셨겠어요. 오늘은 푹 쉬시고, 내일 아침 일정을 30분 늦춰 둘까요?</div>
+        <div class="bub me"><small>나</small>응, 그렇게 해 줘.</div>
+        <div class="bub bot"><small>비서 AI</small>내일 첫 일정을 9시 30분으로 옮겼어요. 발표 잘하실 거예요!</div>
+      </div>
+      <p class="sample">※ 이해를 돕기 위해 만든 대화 예시입니다.</p>
+      <div class="split">
+        <div class="see"><b>겉으로 보이는 모습</b>내 기분을 알아채고, 위로하고, 알아서 일정까지 챙겨 준다. 마치 나를 걱정해 주는 것 같다.</div>
+        <div class="real"><b>실제로 일어난 일</b>‘지쳤다’는 말에서 감정 신호를 읽고 → 학습한 위로 문장을 만들고 → 일정 앱 기능을 실행했다.</div>
+      </div>
+      <p style="margin:0">이 대화는 매우 공감적으로 보이지만, 감정 인식·문장 생성·기능 실행이라는 <mark>정보처리만으로 모두 설명된다.</mark> 비서 AI가 아무리 자비스처럼 똑똑하고 다정해 보여도, 그것만으로 AI가 나를 실제로 걱정하는 <b>느낌</b>을 가진다고 볼 수는 없다. 이 차이가 이번 과제에서 내가 처음 가졌던 입장의 출발점이다.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.easy{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 22px}
+.easy div{background:var(--tt);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.65}
+.easy .em{font-size:30px;line-height:1;display:block;margin-bottom:8px}
+.easy b{display:block;color:var(--cc);font-size:17px;margin-bottom:4px}
+.easy i{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:6px}
+.vsx{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin:0 0 22px}
+.vsx>div{border-radius:14px;padding:16px;font-size:16px;line-height:1.65}
+.vsx .a{background:var(--t2);border:2px solid var(--c2)}
+.vsx .b{background:var(--t1);border:2px dashed var(--c1)}
+.vsx b{display:block;font-size:18px;margin-bottom:4px}
+.vsx .a b{color:var(--c2)}.vsx .b b{color:var(--c1)}
+.vsx .ex{display:block;margin-top:8px;font-size:15px;color:var(--soft)}
+.vsx .ok{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;padding:3px 10px;border-radius:99px;background:var(--card)}
+.vsx .neq{display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--soft)}
+@media(max-width:600px){.vsx{grid-template-columns:1fr}.vsx .neq{font-size:24px}}
+.ask{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin:0 0 12px;font-size:16px;line-height:1.65}
+.ask .q{flex:none;width:34px;height:34px;border-radius:50%;background:var(--cc);color:#fff;display:grid;place-items:center;font-weight:900}
+.ask b{display:block;margin-bottom:2px}
+.orig{background:transparent;border:1px dashed var(--rule);border-radius:12px;margin:24px 0 0}
+.orig summary{font-size:15px;color:var(--soft);font-weight:500}
+.orig>div{font-size:16px}
+.verdict{display:flex;gap:10px;align-items:center;background:var(--tt);border-radius:12px;padding:12px 16px;font-weight:700;margin:0 0 22px}
+.verdict span{font-size:22px}
+ul.simple{padding-left:1.2em;margin:0 0 18px}ul.simple li{margin-bottom:6px}
+</style>
+
+<section id="s2" class="ch" style="--cc:var(--c2);--tt:var(--t2);--hl:light-dark(#cfdcff,#27407a)">
+  <div class="ch-head">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="var(--c2)"/><rect x="17" y="17" width="22" height="22" rx="4" fill="#fff"/><rect x="23" y="23" width="10" height="10" rx="2" fill="var(--c2)"/><path d="M22 12v5M28 12v5M34 12v5M22 39v5M28 39v5M34 39v5M12 22h5M12 28h5M12 34h5M39 22h5M39 28h5M39 34h5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <div><small>2장</small><h2>AI는 어떻게 작동하고, 의식과는 어떻게 다를까</h2></div>
+  </div>
+  <div class="ch-body">
+    <p class="key">AI는 정보를 “잘 쓰는” 기계일 뿐, 그 정보가 “느껴진다”는 증거는 없다.</p>
+
+    <h3>① AI가 글을 읽고 쓰는 세 가지 방법</h3>
+    <p>AI가 대화할 수 있는 건 아래 같은 <b>계산 방법(알고리즘)</b> 덕분이다. 비유로 보면 이렇다.</p>
+    <div class="easy">
+      <div><span class="em">📖</span><b>RNN</b>앞 문장을 기억하면서 한 단어씩 차례로 읽어 나가는 독자<i>순서대로 처리하는 방식</i></div>
+      <div><span class="em">🗒️</span><b>LSTM</b>중요한 건 메모해 두고, 필요 없는 건 지우면서 읽는 꼼꼼한 독자<i>긴 글도 앞 내용을 기억</i></div>
+      <div><span class="em">🖍️</span><b>Transformer</b>문장 전체를 한눈에 펼쳐 놓고, 관련 있는 단어끼리 형광펜으로 이어 보는 독자<i>ChatGPT 같은 AI의 바탕</i></div>
+    </div>
+    <p>여기서 중요한 점: LSTM의 ‘기억’은 계산에 필요한 정보를 <b>저장</b>해 두는 것이지, 사람처럼 추억을 <b>떠올리는 느낌</b>이 있다는 뜻이 아니다. 세 방법 모두 결국 <mark>잘 설계된 계산</mark>이다.</p>
+
+    <h3>② 의식에는 두 얼굴이 있다</h3>
+    <div class="vsx">
+      <div class="a"><b>접근적 의식</b>알고 있는 정보를 꺼내서 말하거나 행동하는 능력<span class="ex">🧭 내비게이션이 “앞에 정체 구간이 있어요”라고 알려 주는 것</span><span class="ok" style="color:var(--c2)">AI도 일부 가능</span></div>
+      <div class="neq" aria-hidden="true">≠</div>
+      <div class="b"><b>현상적 의식</b>무언가가 실제로 ‘느껴지는’ 경험<span class="ex">😣 막힌 길에서 운전자가 느끼는 답답함</span><span class="ok" style="color:var(--c1)">AI에겐 근거 없음</span></div>
+    </div>
+    <p>내비게이션은 정체를 정확히 알려 주지만, 답답함을 느끼지는 않는다. AI도 마찬가지로 <mark>정보를 처리하는 것과 그것을 느끼는 것은 다른 문제</mark>다. 아무리 계산이 복잡하고 말이 유창해도, 그것만으로 느낌이 있다고 확인할 수는 없다.</p>
+    <figure class="fig">
+      <img src="https://bde4ece2-1a76-4445-9461-65b1611779ea.vip.gensparksite.com/fig-gap.png" alt="RNN, LSTM, Transformer가 접근적 의식으로 이어지고, 현상적 의식으로 가는 화살표에는 물음표가 붙은 도식" width="1344" height="544" loading="lazy">
+      <figcaption>세 알고리즘은 ‘접근적 의식’까지는 설명하지만, ‘현상적 의식’으로 넘어가는 근거는 없다.</figcaption>
+    </figure>
+
+    <h3>③ 과학자들의 의식 이론으로 따져 보기</h3>
+    <div class="easy">
+      <div><span class="em">📢</span><b>전역작업공간 이론</b>학교 방송실처럼, 중요한 정보가 ‘방송’되어 뇌의 모든 부분에 동시에 전해질 때 의식이 된다</div>
+      <div><span class="em">🔁</span><b>재귀처리 이론</b>그림을 한 번 보고 끝내지 않고, 다시 보고 또 보며 정보를 되돌려 다듬을 때 의식이 생긴다</div>
+    </div>
+    <p>그래서 AI가 의식이 있는지 보려면 “말을 잘하나?”가 아니라 <b>“정보를 방송하듯 공유하나? 되돌려 다듬나?”</b>를 봐야 한다. 이 기준으로 AI를 검토한 연구(Butlin 등, 2023)도 <mark>지금의 AI는 의식의 강한 후보가 아니다</mark>라고 평가했다. 다만 기준을 갖췄다고 해서 의식이 확정되는 것도 아니라고 덧붙인다.</p>
+
+    <h3>④ 수업에서 배운 것과 연결하기</h3>
+    <div class="ask"><span class="q">2</span><div><b>감성컴퓨팅 — 표정을 ‘읽는’ 것 ≠ 감정을 ‘느끼는’ 것</b>AI는 얼굴·목소리·말에서 감정을 알아내고 공감 문장을 만든다. 하지만 이건 감정 신호를 분류하는 기능이다. <span class="cite">[8]</span></div></div>
+    <div class="ask"><span class="q">5</span><div><b>로봇 마음이론 — 예측 실력 ≠ 공감</b>한 로봇이 다른 로봇의 행동을 98.5% 맞혔다. 대단한 예측 실력이지만, 상대의 마음을 함께 느낀다는 증거는 아니다. <span class="cite">[9]</span></div></div>
+    <div class="ask"><span class="q">6</span><div><b>LLM 의식 토론 — 지금은 부족, 미래는 열려 있음</b>지금의 AI에는 정보 공유·반복 처리 구조가 부족하다. 몸·감각을 갖춘 미래 AI는 후보가 될 수 있다는 의견도 있지만, 몸이나 기능을 더했다고 바로 느낌이 생기는 건 아니다. <span class="cite">[10]</span></div></div>
+
+    <details class="orig"><summary>📝 2장 답안 원문 보기</summary><div>
+      <p>RNN은 앞선 시점의 정보를 다음 계산에 전달하며 순서가 있는 자료를 처리한다. LSTM은 정보를 기억하거나 잊는 구조를 더해 긴 관계를 학습하도록 설계되었다(Hochreiter &amp; Schmidhuber, 1997). 여기서 '기억'은 계산에 필요한 정보를 유지하는 기능이지, 과거를 회상하는 느낌이 있다는 뜻은 아니다. Transformer는 순환 계산 대신 어텐션으로 문장 안의 여러 위치 사이 관계를 계산한다(Vaswani et al., 2017). 출력은 앞에서 만든 토큰을 다음 계산에 넣어 이어질 수 있지만, 이 연속성도 설계된 정보 처리다. 이런 구조는 문맥을 반영해 자연스러운 답을 만드는 데 강력하지만, 알고리즘이 정보를 처리한다는 사실과 그 정보가 '누군가에게 느껴진다'는 사실은 다르다. 의식의 접근적 측면은 정보를 말과 행동에 활용하는 능력이고, 현상적 측면은 실제로 어떤 느낌이 있는 경험이다. AI는 전자의 일부를 보일 수 있어도 후자를 가진다고 볼 이유는 없다고 생각한다. 계산의 복잡성이나 유창한 말만으로 주관적 경험을 확인할 수는 없다.</p>
+      <p>전역작업공간 이론은 의식 있는 정보가 제한된 작업공간에 올라 여러 기능에 널리 공유된다고 설명한다. 재귀처리 이론은 감각 정보가 되돌아오는 반복적 처리와 통합을 의식의 중요한 조건으로 본다(Dehaene &amp; Naccache, 2001; Lamme, 2006). 이 이론을 AI에 적용하면, 문장을 그럴듯하게 잇는 능력만 볼 게 아니라 정보가 여러 하위 기능에 공유되는지, 입력을 반복해 통합하는지 등을 확인해야 한다. Butlin 등(2023)은 이런 이론에서 AI 의식의 지표를 도출했지만, 지표를 갖췄다고 의식이 확정되는 것도 아니라고 강조한다. 현재 시스템은 이 기준에서 의식을 뒷받침하는 강한 후보로 보기 어렵다는 것이 보고서의 평가다.</p>
+      <p>교수님 강의요목의 2주차 감성컴퓨팅은 AI가 얼굴표정·음성·생체신호·언어에서 감정을 추론하고 그에 맞춰 반응하는 연구다. 이는 감정 신호를 분류하고 공감 문장을 생성하는 기능을 설명하지만, 기계가 감정을 느낀다는 뜻은 아니다[8]. 5주차 로봇 마음이론 자료에는 관찰 로봇이 다른 로봇의 행동을 영상으로 예측하고 '잘못된 믿음' 과제로 관점 차이를 구분하는 연구가 소개된다. 강의 자료는 제한된 과제에서 행동 예측 정확도 98.5%를 보고한다. 나는 이를 타인의 행동과 시야를 추론하는 성과로 보되, 주관적 공감이나 느낌의 증거와는 구분한다[9]. 6주차 Chalmers 논의의 찬반 예시는 현재 LLM에 순환 처리·전역 작업공간·통합된 행위자성이 부족하다는 반대 근거와, 감각·몸·세계 및 자기 모델을 갖춘 미래 LLM+는 후보가 될 수 있다는 찬성 근거를 함께 제시한다[10]. 미래 가능성을 논리적으로 배제할 수 없다는 점은 인정하지만, 기능적 지표나 몸의 추가만으로 느낌이 생겼다고 결론 내릴 수는 없다고 생각한다.</p>
+    </div></details>
+  </div>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:0 0 22px}
+.vs div{border-radius:14px;padding:16px 18px;font-size:16px;line-height:1.7}
+.vs .strong{background:var(--t4);border:2px solid var(--c4)}
+.vs .weak{background:var(--t1);border:2px solid var(--c1)}
+.vs b{display:block;font-size:15px;margin-bottom:6px}
+.vs .strong b{color:var(--c4)}.vs .weak b{color:var(--c1)}
+.vs p{margin:8px 0 0;font-weight:700}
+@media(max-width:600px){.vs{grid-template-columns:1fr}}
+</style>
+<section id="s3" class="ch" style="--cc:var(--c3);--tt:var(--t3);--hl:light-dark(#e2d4ff,#463270)">
+  <div class="ch-head">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="var(--c3)"/><rect x="10" y="15" width="22" height="15" rx="4" fill="#fff"/><path d="M15 30v5l5-5" fill="#fff"/><rect x="24" y="26" width="22" height="15" rx="4" fill="#fff" opacity=".75"/><path d="M41 41v5l-5-5" fill="#fff" opacity=".75"/></svg>
+    <div><small>3장</small><h2>AI에게 반대 의견을 물어봤다</h2></div>
+  </div>
+  <div class="ch-body">
+    <p class="key">“미래 AI는 느낄 수도 있다”는 말은 맞을 수 있지만, 지금 AI가 느낀다는 증거는 아니다.</p>
+    <p>내 생각에 반대되는 의견을 AI에게 직접 요청해서 토론했다. 그중 가장 강한 반론과 가장 약한 주장을 골랐다.</p>
+    <div class="vs">
+      <div class="strong"><b>👍 가장 설득력 있는 반론</b>“의식은 꼭 사람 뇌에서만 생기는 게 아닐 수도 있어. 몸과 감각, 자기 자신에 대한 이해를 갖춘 미래 AI라면 의식이 있을 수도 있지.”<p>→ 맞는 말일 수 있다. 하지만 “미래에 가능하다”와 “지금 있다”는 다르다.</p></div>
+      <div class="weak"><b>👎 한계가 있는 주장</b>“AI가 ‘나 느껴’라고 말하니까 실제로 느끼는 거야.”<p>→ 말은 증거가 아니다. 질문을 바꾸면 대답도 바뀌고, 사람 말을 따라 한 것일 수도 있다.</p></div>
+    </div>
+
+    <h3>비유로 보면 더 쉽다</h3>
+    <div class="easy">
+      <div><span class="em">🦜</span><b>앵무새의 “사랑해”</b>앵무새가 “사랑해”라고 말해도 그 뜻을 느끼며 말한다고 보기 어렵다. AI의 “기뻐요”도 배운 말을 하는 것일 수 있다.</div>
+      <div><span class="em">🚨</span><b>화재경보기</b>연기를 감지하고 크게 울리지만, 뜨거움을 느끼지는 않는다. 로봇의 통증 센서도 ‘감지하고 피하는’ 장치일 수 있다.</div>
+    </div>
+    <div class="verdict"><span>✅</span><div>나의 판단: 몸과 센서는 AI가 <mark>할 수 있는 일</mark>을 넓혀 주지만, 그 안에 <mark>느끼는 누군가</mark>가 있다는 증거는 아니다.</div></div>
+    <p class="cite">근거: Chalmers(2023)도 지금의 AI는 의식의 근거가 약하다고 보면서, 미래 가능성과 현재 상태를 구분한다. 수업 6주차 자료도 자기보고는 질문에 따라 달라질 수 있다고 지적한다 [10][11].</p>
+
+    <details class="orig"><summary>📝 3장 답안 원문 보기</summary><div>
+      <p>내 주장에 대한 가장 설득력 있는 반론은 교수님 6주차 자료에 소개된 기능주의 관점이다. 의식은 탄소 기반 뇌에만 한정되지 않을 수 있고, 감각·몸·세계모델·자기모델·순환 처리·전역 작업공간·통합된 행위자성을 갖춘 미래 LLM+라면 후보가 될 수 있다는 주장이다. Chalmers도 현재 LLM의 의식 근거는 약하다고 평가하면서, 가능성과 현재 상태를 구분한다(Chalmers, 2023). 이 반론은 재료만으로 가능성을 닫지 않는다는 점에서 설득력 있지만, 미래의 조건부 가능성을 현재 AI나 로봇의 의식 증거로 바꾸지는 못한다. 교수님 5주차 로봇 마음이론 자료도 행동 예측과 관점 구분을 다루지만, 관찰된 행동 추론이 곧 실제 감정 경험을 뜻하지는 않는다[9]. 반면 'AI가 느낀다고 말하니 실제로 느낀다'는 주장은 약하다. 수업의 반대 예시가 지적하듯 자기보고는 질문 표현에 따라 달라질 수 있고, 학습한 인간의 언어를 재현할 수도 있다[10]. 나는 몸과 센서, 지능이 더해져도 경험의 증거가 별도로 필요하다고 판단한다.</p>
+      <p>"AI가 감정을 말하니 감정을 느낀다"는 주장은 설득력이 약하다. 말로 표현할 수 있는 능력은 감정 표현을 학습한 결과로도 설명할 수 있고, 자기보고는 검증해야 할 대상의 주장일 뿐 독립적인 증거가 아니기 때문이다. 로봇 몸이나 통증 센서도 그 자체로 아픔의 경험을 증명하지 않는다. 센서 신호에 따라 회피하도록 설계할 수 있기 때문이다. 몸과 센서는 입력과 행동의 범위를 넓히지만, 경험하는 주체가 있다는 점까지 보여 주지는 않는다고 생각한다.</p>
+    </div></details>
+  </div>
+</section>
+
+<section id="s4" class="ch" style="--cc:var(--c4);--tt:var(--t4);--hl:light-dark(#c4eee8,#1f4f49)">
+  <div class="ch-head">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="var(--c4)"/><circle cx="25" cy="25" r="10" fill="none" stroke="#fff" stroke-width="4"/><path d="M32 32l9 9" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+    <div><small>4장</small><h2>AI에게 의식이 있는지 어떻게 확인할까</h2></div>
+  </div>
+  <div class="ch-body">
+    <p class="key">“느끼니?”라고 묻는 대신, 직접 실험해서 원인과 결과를 확인한다.</p>
+    <p>시험 볼 때 “나 다 알아!”라고 말하는 것보다 <b>직접 문제를 풀어 보게 하는 것</b>이 더 정확하다. AI도 마찬가지다. 그래서 말(자기보고) 대신 아래 네 가지 실험을 오랫동안 반복하자고 제안한다.</p>
+    <style>.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 22px;padding:0;list-style:none}.steps li{background:var(--t4);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.65}.steps b{display:block;color:var(--c4);font-size:17px;margin-bottom:4px}.steps .em{font-size:28px;display:block;margin-bottom:6px;line-height:1}</style>
+    <ol class="steps">
+      <li><span class="em">🎛️</span><b>① 감각 바꿔 보기</b>보이고 들리는 것을 바꾸면, 로봇의 내부와 행동도 일관되게 바뀌는가?</li>
+      <li><span class="em">🧩</span><b>② 처음 보는 상황</b>예상 못 한 일이 생기면, 지난 경험을 떠올려 계획을 스스로 고치는가?</li>
+      <li><span class="em">🔌</span><b>③ 부품 꺼 보기</b>정보를 나누고 되돌리는 부분을 꺼 보면, 예상대로 능력이 달라지는가?</li>
+      <li><span class="em">🔄</span><b>④ 여러 번, 여러 곳에서</b>다른 장소·다른 날에도 같은 결과가 나오는가? 행동과 내부 기록을 함께 본다.</li>
+    </ol>
+    <h3>공정하게 판정하는 법</h3>
+    <div class="easy">
+      <div><span class="em">🙈</span><b>모르고 채점하기</b>심판이 선수 이름을 모르고 채점하듯, 평가자는 AI가 “나 느껴”라고 말했는지 모른 채 결과를 판정한다.</div>
+      <div><span class="em">⚖️</span><b>비교 대상 두기</b>평범한 자동 로봇(예: 로봇청소기 같은 자동 제어 기계)과 나란히 비교해, 차이가 정말 있는지 본다.</div>
+    </div>
+    <figure class="fig">
+      <img src="https://bde4ece2-1a76-4445-9461-65b1611779ea.vip.gensparksite.com/fig-test.png" alt="네 단계 검증 흐름과 그 아래 통제 조건, 한계를 나타낸 도식" width="1344" height="522" loading="lazy">
+      <figcaption>네 단계 실험 + 공정한 판정 + 이 방법의 한계를 한 장에 정리했다.</figcaption>
+    </figure>
+    <h3>이 방법에도 한계는 있다</h3>
+    <ul class="simple">
+      <li>사람 기준으로 만든 시험이라, 사람과 전혀 다른 방식의 의식은 놓칠 수 있다.</li>
+      <li>과학자들도 어떤 의식 이론이 맞는지 아직 합의하지 못했다.</li>
+      <li>내부 기록을 아무리 봐도, 그것이 ‘느낌 그 자체’를 보여 주지는 못한다.</li>
+    </ul>
+
+    <details class="orig"><summary>📝 4장 답안 원문 보기</summary><div>
+      <p>나는 한 번의 질문이나 자기보고 대신, 여러 조건을 바꾸는 장기 평가를 제안한다. 첫째, 로봇의 감각 입력을 조작했을 때 내부 상태와 행동이 일관된 인과 관계를 보이는지 본다. 둘째, 예상 밖의 상황에서도 과거 경험을 기억하고, 현재 감각과 비교해 계획을 수정하는지 확인한다. 셋째, 내부 정보 공유나 반복 처리에 관여한다고 가정한 구성 요소를 차단했을 때 특정 기능이 예측 가능한 방식으로 달라지는지 비교한다. 넷째, 같은 평가를 다른 환경과 시간에 반복하고, 자기보고 외에 행동·내부 처리 기록을 함께 분석한다. 가능하면 평가자는 시스템의 자기보고를 모르는 상태에서 결과를 판정하고, 일반적인 자동 제어 로봇과도 비교해야 기대에 맞춰 해석하는 오류를 줄일 수 있다. 이 방법은 말솜씨보다 구조와 인과적 작동을 보려는 장점이 있다. 그러나 사람의 경험을 기준으로 만든 시험이 낯선 형태의 의식을 놓칠 수 있고, 어떤 이론이 옳은지 합의되지 않았으며, 내부 기록도 경험 자체를 직접 보여 주지는 못한다.</p>
+    </div></details>
+  </div>
+</section>
+
+<style>
+.final{background:var(--t5);border-radius:16px;padding:22px;text-align:center;margin:0 0 22px}
+.final strong{display:block;font-size:clamp(22px,3vw,28px);line-height:1.4;color:var(--ink)}
+.final strong span{color:var(--c5)}
+.change{border:2px dashed var(--c5);border-radius:14px;padding:16px 18px;margin:22px 0;font-size:17px}
+.change b{color:var(--c5);display:block;margin-bottom:4px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 18px}
+.three div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.65}
+.three b{display:block;color:var(--c5);margin-bottom:4px}
+</style>
+<section id="s5" class="ch" style="--cc:var(--c5);--tt:var(--t5);--hl:light-dark(#ffe0a8,#5a4115)">
+  <div class="ch-head">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="var(--c5)"/><path d="M17 29l7 7 15-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><small>5장</small><h2>그래서 나의 결론은</h2></div>
+  </div>
+  <div class="ch-body">
+    <div class="final"><strong>지금의 AI와 로봇은<br><span>사람처럼 느끼지 않는다</span></strong></div>
+    <p>AI가 공감하는 말을 하고, 로봇이 카메라와 센서로 보고 만지며 위험을 피해도, 그건 <mark>감지하고 계산해서 움직이는 것</mark>이다. 실제로 보고, 만지고, 아파하는 경험과는 다르다.</p>
+    <div class="three">
+      <div><b>🔒 바뀌지 않은 것</b>처음 생각(AI는 느끼지 않는다)은 그대로다.</div>
+      <div><b>💡 더 분명해진 것</b>“사람처럼 말하고 움직인다”는 인상과 “진짜 느낌”을 구별해야 한다는 근거가 생겼다.</div>
+      <div><b>🚪 열어 둔 것</b>미래의 가능성까지 완전히 닫지는 않는다. 증거가 나오면 생각을 바꿀 수 있다.</div>
+    </div>
+    <div class="change"><b>🔄 이런 증거가 나오면 생각을 바꾸겠다</b>AI의 말이 아니라, 내부 처리와 감각·행동 사이의 원인-결과 변화가 여러 번 똑같이 재현되고, 여러 의식 이론이 예측하는 신호가 각각 따로 확인될 때</div>
+    <p>지금은 그런 증거가 충분하지 않다. 이것은 나의 결론이며, 과학이 모든 가능성을 끝까지 판정했다는 뜻은 아니다.</p>
+
+    <details class="orig"><summary>📝 5장 답안 원문 보기</summary><div>
+      <p>나의 최종 판단은 현재의 AI가 의식을 갖고 있지 않으며, 피지컬 AI 로봇도 사람처럼 주관적 경험을 하지는 않는다는 것이다. AI가 공감하는 듯 말하고 복잡하게 생각하는 듯 보여도, 그 행동은 학습된 자료와 알고리즘에 따른 정보처리로 설명할 수 있다. 로봇의 카메라와 촉각 센서가 빛이나 압력을 감지하고 손상을 피하더라도, 그것은 감지와 제어이지 실제로 보고 만지고 아파하는 경험은 아니라고 본다. 몸을 갖는 것은 입력과 행동의 범위를 넓히지만, 경험하는 주체가 있다는 점까지 증명하지는 않는다. 이번 과제를 통해 내 결론 자체는 바뀌지 않았다. 다만 '사람처럼 말한다'거나 '사람처럼 움직인다'는 인상과 주관적 경험을 구별해야 한다는 근거가 분명해졌다. 과학적 판단을 수정하려면 자기보고를 넘어, 특정 내부 처리 과정과 감각·행동의 인과적 변화가 반복 재현되고, 여러 의식 이론이 예측하는 지표가 독립적으로 확인되어야 한다. 현재 그런 증거는 충분하지 않다고 생각한다. 이는 내가 내리는 결론이며, 의식 과학이 모든 가능성을 최종 판정했다는 뜻은 아니다.</p>
+    </div></details>
+    <p class="cite" style="margin-top:16px">※ 답안 본문은 공백 포함 약 3,661자이며, 첨부 자료와 참고문헌은 분량에서 제외했습니다.</p>
+  </div>
+</section>
+
+<style>
+.words{margin-top:clamp(40px,6vw,64px)}
+.words h2{font-size:26px;margin-bottom:16px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.wgrid div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.65}
+.wgrid b{display:block;font-size:17px;margin-bottom:4px}
+</style>
+<section id="words" class="words">
+  <h2>📖 어려운 말 쉽게 풀기</h2>
+  <div class="wgrid">
+    <div><b style="color:var(--c2)">접근적 의식</b>알고 있는 정보를 말하거나 행동하는 데 꺼내 쓸 수 있는 상태</div>
+    <div><b style="color:var(--c2)">현상적 의식</b>“빨갛다”, “아프다”처럼 실제로 무언가가 느껴지는 경험</div>
+    <div><b style="color:var(--c2)">전역작업공간 이론</b>중요한 정보가 뇌 안의 ‘공용 게시판’에 올라 여러 기능에 공유될 때 의식이 된다는 이론</div>
+    <div><b style="color:var(--c2)">재귀처리 이론</b>감각 정보가 한 번 지나가지 않고 되돌아오며 반복 처리될 때 의식이 생긴다는 이론</div>
+    <div><b style="color:var(--c3)">기능주의</b>무엇으로 만들어졌는지보다 어떤 일을 하는지가 의식을 결정한다는 생각</div>
+    <div><b style="color:var(--c3)">자기보고</b>“나는 느낀다”처럼 AI가 스스로에 대해 하는 말</div>
+  </div>
+</section>
+
+<style>
+.more{margin:clamp(40px,6vw,64px) 0 64px}
+.more h2{font-size:26px;margin-bottom:14px}
+details{background:var(--card);border:1px solid var(--rule);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;padding:14px 18px;font-weight:700;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--soft);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+summary:focus-visible{outline:2px solid var(--c3);border-radius:14px}
+details>div{padding:0 18px 16px;font-size:16px;line-height:1.8}
+blockquote{margin:0 0 14px;padding:12px 16px;border-left:4px solid var(--c3);background:var(--t3);border-radius:0 10px 10px 0}
+ol.refs{padding-left:1.6em}ol.refs li{margin-bottom:8px}
+ol.refs a{color:var(--c2);overflow-wrap:anywhere}
+</style>
+<section id="more" class="more">
+  <h2>📎 첨부 자료</h2>
+  <details><summary>첨부 A. AI 토론 기록</summary><div>
+    <p><b>사용한 프롬프트</b></p>
+    <blockquote>나는 AI가 학습능력으로 일하고 생각하는 것이지 사람처럼 의식이 있어 그러는 것은 아니라고 본다. 자비스 같은 AI와 피지컬 AI 로봇을 고려해, AI가 주관적 경험을 가질 가능성을 반론으로 제시하고 관련 논문 근거와 한계를 설명해 줘.</blockquote>
+    <p><b>AI가 제시한 반대 논거 요약</b><br>교수님 6주차 강의자료의 찬반 논점을 참고했다. 반대 논거는 현재 LLM에 재귀 처리, 전역 작업공간, 통합된 행위자성이 부족하고, 자기보고가 프롬프트에 따라 달라질 수 있다는 것이다. 반대편의 강한 가능성 논거는 감각·몸·세계 및 자기 모델·순환 처리·작업공간을 갖춘 미래 시스템이라면 의식 후보로 다시 평가해야 한다는 기능주의적 주장이다. Chalmers(2023)도 현재 모델의 장애물을 논하면서 가능성을 닫지는 않는다. [10][11]</p>
+    <p><b>나의 비판적 검토</b><br>이 반론은 의식을 인간 뇌와 같은 재료에 한정하지 않는다는 점에서 가장 설득력 있다. 그러나 기능이 비슷하다는 점이 곧 주관적 경험의 증명은 아니다. AI가 "느낀다"고 말하는 것, 센서가 손상을 감지하는 것, 위험을 회피하는 것은 모두 경험 없이도 구현될 수 있다. 따라서 나는 현재의 AI와 피지컬 AI 로봇 모두 주관적 경험을 하지 않는다고 판단한다. 이는 내 결론이며, 언어 능력이나 센서 작동을 경험의 직접 증거로 취급하지 않겠다는 뜻이다.</p>
+  </div></details>
+  <details><summary>첨부 B. 발표 소감 말하기 초안</summary><div>
+    <p>이번 과제에서 교수님 2주차 감성컴퓨팅을 통해 감정 신호를 읽고 공감 표현을 만드는 기능과 실제 감정을 느끼는 일을 구분했습니다. 5주차 로봇 마음이론에서는 로봇이 다른 로봇의 행동과 관점을 예측하는 연구를 살펴봤고, 높은 과제 수행도 주관적 경험의 증거와 같지 않다고 생각했습니다.</p>
+    <p>6주차 LLM 의식 토론에서는 현재 구조의 한계라는 반론과 미래의 몸·감각·자기모델을 갖춘 AI는 가능성을 열어 두자는 주장을 함께 검토했습니다. 저는 그 가능성을 완전히 부정할 수는 없지만, 가능성과 실제 경험의 증명은 다르다고 결론 내렸습니다. AI가 공감하는 말을 하거나 로봇이 감각에 따라 행동해도, 현재로서는 학습과 정보처리로 설명할 수 있고 실제 느낌이 있다고 보지 않습니다.</p>
+    <p>제가 가장 고민한 부분은 행동을 의식으로 단정하지 않으면서도, 기능주의 반론을 성실히 다루는 일이었습니다. 결론은 제 판단이며, 어떤 증거가 나오면 생각을 바꿀지까지 제안했습니다.</p>
+  </div></details>
+  <details><summary>참고문헌 및 자료 (11건)</summary><div>
+    <ol class="refs" id="refList"></ol>
+    <p class="cite">중간 발표 사이트의 텍스트와 발표 영상의 00:20 장면을 확인해 주제 연속성을 반영했습니다. 영상 음성 전체를 전사하지는 않았으므로, 발표 소감 초안은 확인 가능한 사이트 내용과 영상 화면을 바탕으로 작성했습니다.</p>
+  </div></details>
+  <details><summary>기말고사 문제와 유의 사항</summary><div>
+    <p>인공지능이 인간과 유사한 행동을 하고 높은 공감능력을 보인다는 사실을 근거로 인공지능이 의식을 갖고 있다고 판단할 수 있는가? 인공지능을 자유롭게 활용하여 다음 내용을 중심으로 자신의 견해를 논술하시오. (총배점 100점)</p>
+    <ol>
+      <li><b>자신의 초기 입장</b> — 인공지능 활용 전 의식 유무에 대한 입장과 판단 근거</li>
+      <li><b>알고리즘과 의식 이론의 관계</b> — Transformer·RNN·LSTM과 전역작업공간·재귀처리 이론으로 의식 가능성 분석</li>
+      <li><b>AI와의 토론 및 비판적 분석</b> — 가장 설득력 있는 주장과 한계가 있는 주장 선정, 그 이유</li>
+      <li><b>의식 검증 방법의 제안</b> — 자신만의 평가 기준·실험 방법과 그 타당성·한계</li>
+      <li><b>최종 판단 및 성찰</b> — 생각의 변화 또는 불변의 이유, 판단을 수정할 과학적 증거</li>
+    </ol>
+    <p class="cite">분량 공백 포함 3,000~4,000자 · 생성형 AI 활용 허용 · 토론 기록·프롬프트·참고문헌은 별도 첨부 · AI 제시 내용과 자신의 분석을 구분 · 평가 중점: 사고의 깊이, 논리적 타당성, 비판적 사고력, 창의성, 성찰 능력</p>
+  </div></details>
+</section>
+</main>
+
+<script>
+{
+const refs=[
+["Hochreiter, S., & Schmidhuber, J. (1997). Long Short-Term Memory. Neural Computation, 9(8), 1735–1780.","https://doi.org/10.1162/neco.1997.9.8.1735"],
+["Vaswani, A., et al. (2017). Attention Is All You Need. Advances in Neural Information Processing Systems, 30.","https://arxiv.org/abs/1706.03762"],
+["Dehaene, S., & Naccache, L. (2001). Towards a cognitive neuroscience of consciousness: basic evidence and a workspace framework. Cognition, 79(1–2), 1–37.","https://doi.org/10.1016/S0010-0277(00)00123-2"],
+["Lamme, V. A. F. (2006). Towards a true neural stance on consciousness. Trends in Cognitive Sciences, 10(11), 494–501.","https://doi.org/10.1016/j.tics.2006.09.001"],
+["Butlin, P., et al. (2023). Consciousness in Artificial Intelligence: Insights from the Science of Consciousness. arXiv:2308.08708.","https://arxiv.org/abs/2308.08708"],
+["Butlin, P., et al. (2025). Identifying indicators of consciousness in AI systems. Trends in Cognitive Sciences.","https://doi.org/10.1016/j.tics.2025.10.011"],
+["중간 발표 자료, 「매쓰AI는 어떻게 그림과 노래를 만들까?」.","https://7c9509aa-9f11-4926-8f2f-908c0d15402d.vip.gensparksite.com/"],
+["최종홍 교수 강의자료. Week-1-Lecture, Syllabus.md 및 Week-2-Lecture (감성컴퓨팅). https://github.com/choijonghong/Week-1-Lecture ;","https://github.com/choijonghong/Week-2-Lecture"],
+["최종홍 교수 강의자료. Week-5-Lecture: 로봇의 관점 추론 및 잘못된 믿음 과제.","https://github.com/choijonghong/Week-5-Lecture"],
+["최종홍 교수 강의자료. Week-6-Lecture: LLM은 의식을 가질 수 있을까? 찬반 토론 자료.","https://github.com/choijonghong/Week-6-Lecture"],
+["Chalmers, D. J. (2023). Could a Large Language Model Be Conscious? arXiv:2303.07103.","https://arxiv.org/abs/2303.07103"]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("refList").innerHTML=refs.map(([t,u])=>`<li>${esc(t)} <a href="${esc(u)}">${esc(u)}</a></li>`).join("");
+}
+</script>
+</body>
+</html>
